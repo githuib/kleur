@@ -1,14 +1,12 @@
 from dataclasses import dataclass, replace
 from enum import IntFlag, auto
 from functools import cached_property, total_ordering
-from typing import TYPE_CHECKING, NamedTuple
+from typing import NamedTuple
+lazy from collections.abc import Callable, Iterator
 
 from based_utils.class_utils import Modifier, WithAttrModifiers
 from based_utils.interpol import mapped, mapped_cyclic, trim, trim_cyclic
 from hsluv import hex_to_hsluv, hsluv_to_hex, hsluv_to_rgb, rgb_to_hsluv
-
-if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator
 
 _INCREASE_STEP = 0.2
 
@@ -266,16 +264,7 @@ class Color(WithAttrModifiers):
         return self.darker(_INCREASE_STEP * 1.5)
 
     @cached_property
-    def has_ambiguous_hue(self) -> bool:
-        """
-        Determine if this color has a visually ambiguous hue.
-
-        This can occur in three cases:
-        1. With lightness set to 0, any color becomes black
-        2. With lightness set to 1, any color becomes white
-        3. With saturation set to 0, any color becomes grey
-        """
-        # We can use the fact here that all three cases will result in equal RGB values.
+    def is_grey(self) -> bool:
         r, g, b = self.as_rgb
         return r == g == b
 
@@ -312,9 +301,9 @@ class Color(WithAttrModifiers):
         (HSLuv(216.00°, 100.00%, 100.00%), HSLuv(216.00°,  25.00%, 100.00%))
         """
         c, k = self, other
-        if c.has_ambiguous_hue:
+        if c.is_grey:
             c = c.with_hue(k.hue)
-        if k.has_ambiguous_hue:
+        if k.is_grey:
             k = k.with_hue(c.hue)
         return c, k
 
