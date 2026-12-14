@@ -1,8 +1,12 @@
+from __future__ import annotations
+
 from dataclasses import dataclass, replace
 from enum import IntFlag, auto
 from functools import cached_property, total_ordering
-from typing import NamedTuple
-lazy from collections.abc import Callable, Iterator
+from typing import TYPE_CHECKING, NamedTuple
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Iterator
 
 from based_utils.class_utils import Modifier, WithAttrModifiers
 from based_utils.interpol import mapped, mapped_cyclic, trim, trim_cyclic

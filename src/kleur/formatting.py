@@ -1,16 +1,22 @@
+from __future__ import annotations
+
 import os
 import sys
 from functools import cache
-from typing import Literal, Self, overload
-lazy from collections.abc import Callable
+from typing import TYPE_CHECKING, Literal, Self, overload
 
 from based_utils.cli import apply_ansi_style
 from based_utils.data import ignore
-lazy from based_utils.cli.io import StringStyler
 
 from .color import Color
 from .palettes import Colors
-lazy from .color import RGB
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from based_utils.cli.io import StringStyler
+
+    from .color import RGB
 
 
 @cache
