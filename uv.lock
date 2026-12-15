@@ -166,7 +166,7 @@ wheels = [
 
 [[package]]
 name = "kleur"
-version = "2.2.2"
+version = "2.2.3"
 source = { editable = "." }
 dependencies = [
     { name = "based-utils" },
