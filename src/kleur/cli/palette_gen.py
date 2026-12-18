@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
-from based_utils.class_utils import get_class_vars
+from based_utils.class_utils import get_class_vars_of_type
 from based_utils.cli import (
     ArgsParser,
     CommandRunner,
@@ -34,7 +34,7 @@ class _CommandRunner(CommandRunner):
         if args.merge_with_default_palette or not args.colors:
             # Add colors from default palette.
             palette_cls = AltColors if args.alt_default_palette else Colors
-            colors |= get_class_vars(palette_cls, value_type=Color)
+            colors |= get_class_vars_of_type(palette_cls, value_type=Color)
 
         # Add custom colors from args.
         for name, hue in args.colors:
@@ -116,5 +116,6 @@ class PaletteGenerator(ArgsParser):
             "-v", "--number-of-vibrances", type=check_integer_in_range(1, 99), default=2
         )
 
-    def _runner_cls(self, _args: Namespace) -> type[CommandRunner]:
+    @override
+    def _runner_cls(self, /, args: Namespace) -> type[CommandRunner]:
         return _CommandRunner

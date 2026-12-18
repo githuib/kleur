@@ -3,8 +3,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
-from based_utils.cli import ArgsParser, check_integer_in_range
-from based_utils.cli.args import CommandRunner
+from based_utils.cli import ArgsParser, CommandRunner, check_integer_in_range
 from based_utils.interpol import LinearMapping, mapped
 
 from kleur import Color, ColorHighlighter, Highlighter, blend_colors
